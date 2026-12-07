@@ -1,4 +1,4 @@
-module Mix_Column(
+module Mix_Columns(
     input wire [127:0] data_in,
     output wire [127:0] data_out
 );
@@ -22,7 +22,7 @@ function [7:0] mul2;
 
     input [7:0] a;
     begin
-        mul2 = (a<<1)^8'h1B;
+        mul2 = {a[6:0], 1'b0} ^ (a[7] ? 8'h1B : 8'h00);
     end
 
 endfunction
@@ -31,7 +31,7 @@ function [7:0] mul3;
 
     input [7:0] b;
     begin
-        mul3 = (b<<1)^8'h1B^b;
+        mul3 = mul2(b)^b;
     end
 
 endfunction
@@ -53,5 +53,5 @@ assign data_out = {mul2(data_in[127:120])^mul3(data_in[119:112])^data_in[111:104
                    data_in[31:24]^mul2(data_in[23:16])^mul3(data_in[15:8])^data_in[7:0],
                    data_in[31:24]^data_in[23:16]^mul2(data_in[15:8])^mul3(data_in[7:0]),
                    mul3(data_in[31:24])^data_in[23:16]^data_in[15:8]^mul2(data_in[7:0])};
-                   
+
 endmodule
