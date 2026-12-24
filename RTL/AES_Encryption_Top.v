@@ -6,7 +6,7 @@ module AES_Encryption_Top(
 wire [1407:0] expanded_key;
 Key_Expansion key_expansion_inst(.key_in(key), .key_out(expanded_key));
 
-wire [127:0] state [0:10];
+wire [127:0] state [0:9]; // 10 rounds of state
 
 Add_Round_Key add_round_key_0(
     .data_in(plaintext), .round_key(expanded_key[1407 -: 128]), .data_out(state[0]));
