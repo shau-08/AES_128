@@ -37,45 +37,45 @@ function [7:0] mul9;
     end
 endfunction
 
-function [7:0] mul11;
+function [7:0] mul0B;
 
     input [7:0] a;
     begin
-        mul11 = mul8(a)^mul3(a);
+        mul0B = mul8(a)^mul3(a);
     end
 endfunction
 
-function [7:0] mul13;
+function [7:0] mul0D;
 
     input [7:0] a;
     begin
-        mul13 = mul8(a)^mul3(mul3(a));
+        mul0D = mul8(a)^mul3(mul3(a));
     end
 endfunction
 
-function [7:0] mul14;
+function [7:0] mul0E;
 
     input [7:0] a;
     begin
-        mul14 = mul8(a)^mul2(mul3(a));
+        mul0E = mul8(a)^mul2(mul3(a));
     end
 endfunction
 
-assign data_out = {mul14(data_in[127:120])^mul11(data_in[119:112])^mul13(data_in[111:104])^mul9(data_in[103:96]),
-                   mul9(data_in[127:120])^mul14(data_in[119:112])^mul11(data_in[111:104])^mul13(data_in[103:96]),
-                   mul13(data_in[127:120])^mul9(data_in[119:112])^mul14(data_in[111:104])^mul11(data_in[103:96]),
-                   mul11(data_in[127:120])^mul13(data_in[119:112])^mul9(data_in[111:104])^mul14(data_in[103:96]),
-                   mul14(data_in[95:88])^mul11(data_in[87:80])^mul13(data_in[79:72])^mul9(data_in[71:64]),
-                   mul9(data_in[95:88])^mul14(data_in[87:80])^mul11(data_in[79:72])^mul13(data_in[71:64]),
-                   mul13(data_in[95:88])^mul9(data_in[87:80])^mul14(data_in[79:72])^mul11(data_in[71:64]),
-                   mul11(data_in[95:88])^mul13(data_in[87:80])^mul9(data_in[79:72])^mul14(data_in[71:64]),
-                   mul14(data_in[63:56])^mul11(data_in[55:48])^mul13(data_in[47:40])^mul9(data_in[39:32]),
-                   mul9(data_in[63:56])^mul14(data_in[55:48])^mul11(data_in[47:40])^mul13(data_in[39:32]),
-                   mul13(data_in[63:56])^mul9(data_in[55:48])^mul14(data_in[47:40])^mul11(data_in[39:32]),
-                   mul11(data_in[63:56])^mul13(data_in[55:48])^mul9(data_in[47:40])^mul14(data_in[39:32]),
-                   mul14(data_in[31:24])^mul11(data_in[23:16])^mul13(data_in[15:8])^mul9(data_in[7:0]),
-                   mul9(data_in[31:24])^mul14(data_in[23:16])^mul11(data_in[15:8])^mul13(data_in[7:0]),
-                   mul13(data_in[31:24])^mul9(data_in[23:16])^mul14(data_in[15:8])^mul11(data_in[7:0]),
-                   mul11(data_in[31:24])^mul13(data_in[23:16])^mul9(data_in[15:8])^mul14(data_in[7:0])};
+assign data_out = {mul0E(data_in[127:120])^mul0B(data_in[119:112])^mul0D(data_in[111:104])^mul09(data_in[103:96]),
+                   mul09(data_in[127:120])^mul0E(data_in[119:112])^mul0B(data_in[111:104])^mul0D(data_in[103:96]),
+                   mul0D(data_in[127:120])^mul09(data_in[119:112])^mul0E(data_in[111:104])^mul0B(data_in[103:96]),
+                   mul0B(data_in[127:120])^mul0D(data_in[119:112])^mul09(data_in[111:104])^mul0E(data_in[103:96]),
+                   mul0E(data_in[95:88])^mul0B(data_in[87:80])^mul0D(data_in[79:72])^mul09(data_in[71:64]),
+                   mul09(data_in[95:88])^mul0E(data_in[87:80])^mul0B(data_in[79:72])^mul0D(data_in[71:64]),
+                   mul0D(data_in[95:88])^mul09(data_in[87:80])^mul0E(data_in[79:72])^mul0B(data_in[71:64]),
+                   mul0B(data_in[95:88])^mul0D(data_in[87:80])^mul09(data_in[79:72])^mul0E(data_in[71:64]),
+                   mul0E(data_in[63:56])^mul0B(data_in[55:48])^mul0D(data_in[47:40])^mul09(data_in[39:32]),
+                   mul09(data_in[63:56])^mul0E(data_in[55:48])^mul0B(data_in[47:40])^mul0D(data_in[39:32]),
+                   mul0D(data_in[63:56])^mul09(data_in[55:48])^mul0E(data_in[47:40])^mul0B(data_in[39:32]),
+                   mul0B(data_in[63:56])^mul0D(data_in[55:48])^mul09(data_in[47:40])^mul0E(data_in[39:32]),
+                   mul0E(data_in[31:24])^mul0B(data_in[23:16])^mul0D(data_in[15:8])^mul09(data_in[7:0]),
+                   mul09(data_in[31:24])^mul0E(data_in[23:16])^mul0B(data_in[15:8])^mul0D(data_in[7:0]),
+                   mul0D(data_in[31:24])^mul09(data_in[23:16])^mul0E(data_in[15:8])^mul0B(data_in[7:0]),
+                   mul0B(data_in[31:24])^mul0D(data_in[23:16])^mul09(data_in[15:8])^mul0E(data_in[7:0])};
 
 endmodule
