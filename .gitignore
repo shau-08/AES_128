@@ -1,0 +1,23 @@
+# Vivado / Xilinx generated run data
+*.jou
+*.log
+*.str
+*.wdb
+*.wcfg
+*.pb
+*.bit
+*.ltx
+*.dcp
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+
+# Editor / operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
