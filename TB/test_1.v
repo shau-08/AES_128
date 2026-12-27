@@ -1,74 +1,123 @@
 
 `timescale 1ns / 1ps
 
-module test_1;
+module AES_Architecture_TB;
 
-    reg  [127:0] plaintext;
+    reg  [127:0] plaintext_in;
+    reg  [127:0] ciphertext_in;
     reg  [127:0] key;
-    wire [127:0] ciphertext;
 
-    integer passed;
-    integer failed;
+    wire [127:0] encrypted_data;
+    wire [127:0] decrypted_data;
 
-    AES_Encryption_Top aes_inst (
-        .plaintext(plaintext),
+    integer pass_count = 0;
+    integer fail_count = 0;
+
+    // Encryption architecture
+    AES_Encryption_Top encryption_inst (
+        .plaintext(plaintext_in),
         .key(key),
-        .ciphertext(ciphertext)
+        .ciphertext(encrypted_data)
     );
 
-    // Test task
+    // Decryption architecture
+    AES_Decryption_Top decryption_inst (
+        .ciphertext(ciphertext_in),
+        .key(key),
+        .plaintext(decrypted_data)
+    );
+
     task run_test;
         input [127:0] test_plaintext;
         input [127:0] test_key;
         input [127:0] expected_ciphertext;
 
         begin
-            plaintext = test_plaintext;
+            // --------------------------------
+            // Test 1: Encryption
+            // --------------------------------
+
+            plaintext_in = test_plaintext;
             key = test_key;
 
             #10;
 
-            if (ciphertext !== expected_ciphertext) begin
-                $display("--------------------------------");
-                $display("TEST FAILED");
-                $display("Plaintext : %032h", plaintext);
-                $display("Key       : %032h", key);
-                $display("Expected  : %032h", expected_ciphertext);
-                $display("Actual    : %032h", ciphertext);
-                $display("--------------------------------");
-                failed = failed + 1;
+            if (encrypted_data !== expected_ciphertext) begin
+                $display("ENCRYPTION FAIL");
+                $display("Expected : %h", expected_ciphertext);
+                $display("Got      : %h", encrypted_data);
+                fail_count = fail_count + 1;
             end
             else begin
-                $display("TEST PASSED");
-                $display("Ciphertext: %032h", ciphertext);
-                passed = passed + 1;
+                $display("ENCRYPTION PASS");
+                pass_count = pass_count + 1;
             end
+
+            // --------------------------------
+            // Test 2: Decryption
+            // --------------------------------
+
+            ciphertext_in = expected_ciphertext;
+
+            #10;
+
+            if (decrypted_data !== test_plaintext) begin
+                $display("DECRYPTION FAIL");
+                $display("Expected : %h", test_plaintext);
+                $display("Got      : %h", decrypted_data);
+                fail_count = fail_count + 1;
+            end
+            else begin
+                $display("DECRYPTION PASS");
+                pass_count = pass_count + 1;
+            end
+
+            // --------------------------------
+            // Test 3: Round-trip
+            // --------------------------------
+
+            ciphertext_in = encrypted_data;
+
+            #10;
+
+            if (decrypted_data !== test_plaintext) begin
+                $display("ROUND-TRIP FAIL");
+                $display("Expected : %h", test_plaintext);
+                $display("Got      : %h", decrypted_data);
+                fail_count = fail_count + 1;
+            end
+            else begin
+                $display("ROUND-TRIP PASS");
+                pass_count = pass_count + 1;
+            end
+
+            $display("----------------------------------");
+
         end
     endtask
 
+
     initial begin
 
-        $dumpfile("AES_128.vcd");
-        $dumpvars(0, test_1);
+        plaintext_in = 128'b0;
+        ciphertext_in = 128'b0;
+        key = 128'b0;
 
-        passed = 0;
-        failed = 0;
-
-        // Test 1: NIST AES-128 vector
+        // Test Vector 1
         run_test(
             128'h00112233445566778899AABBCCDDEEFF,
             128'h000102030405060708090A0B0C0D0E0F,
             128'h69C4E0D86A7B0430D8CDB78070B4C55A
         );
 
-        // Test 2: AES known-answer vector
+        // Test Vector 2
         run_test(
             128'h3243F6A8885A308D313198A2E0370734,
             128'h2B7E151628AED2A6ABF7158809CF4F3C,
             128'h3925841D02DC09FBDC118597196A0B32
         );
 
-        // Test 3: All-zero plaintext and key
+        // Test Vector 3
         run_test(
             128'h00000000000000000000000000000000,
             128'h00000000000000000000000000000000,
@@ -76,16 +125,16 @@ module test_1;
         );
 
         // Final report
-        $display("\n========== AES VERIFICATION ==========");
-        $display("Total Tests : %0d", passed + failed);
-        $display("Passed      : %0d", passed);
-        $display("Failed      : %0d", failed);
-        $display("======================================");
+        $display("\n========== FINAL TEST REPORT ==========");
+        $display("Total Tests Passed : %0d", pass_count);
+        $display("Total Tests Failed : %0d", fail_count);
 
-        if (failed == 0)
-            $display("ALL TESTS PASSED");
+        if (fail_count == 0)
+            $display("ALL TESTS PASSED!");
         else
-            $display("VERIFICATION FAILED");
+            $display("SOME TESTS FAILED!");
+
+        $display("=======================================");
 
         $finish;
 
