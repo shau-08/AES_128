@@ -16,7 +16,7 @@ integer i;
 reg [N-1:0] temp_data_out;
 
 initial begin
-    $readmemh("C:/Users/shaur/OneDrive - Indian Institute of Technology Guwahati/Desktop/Projects_Digital/AES_128/FW/Inv_S_Box.hex", inv_sbox_table);
+    $readmemh("../../../../FW/Inv_S_Box.hex", inv_sbox_table);
 end
 
 always @(*) begin
