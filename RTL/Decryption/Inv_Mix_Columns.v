@@ -29,11 +29,11 @@ function [7:0] mul8;
     end
 endfunction
 
-function [7:0] mul9;
+function [7:0] mul09;
 
     input [7:0] a;
     begin
-        mul9 = mul8(a)^a;
+        mul09 = mul8(a)^a;
     end
 endfunction
 
