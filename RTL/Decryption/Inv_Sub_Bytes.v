@@ -2,7 +2,14 @@ module Inv_Sub_Bytes (
     input wire [127:0] data_in,
     output wire [127:0] data_out
 );
+/*
+    This module implements the Inverse Sub Bytes transformation used in the AES decryption process.
+    It takes a 128-bit input data_in and produces a 128-bit output data_out by applying the inverse
+    S-box substitution to each byte of the input data.
 
+    The inverse S-box is a lookup table that maps each byte value to its corresponding substituted
+    value according to the AES specification. The substitution is performed on each byte of the
+    input data independently. */
 localparam N = 128;
 reg [7:0] inv_sbox_table [0:255];
 integer i;

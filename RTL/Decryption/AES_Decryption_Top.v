@@ -3,7 +3,11 @@ module AES_Decryption_Top(
     input  wire [127:0] key,
     output wire [127:0] plaintext
 );
-
+/*
+    This module implements the top-level AES decryption process. It takes a 128-bit ciphertext and a 128-bit key as inputs,
+    and produces a 128-bit plaintext as output. The decryption process consists of multiple rounds of transformations,
+    including AddRoundKey, InvShiftRows, InvSubBytes, and InvMixColumns, following the AES specification.
+*/
 wire [1407:0] expanded_key;
 Key_Expansion key_expansion_inst(.key_in(key), .key_out(expanded_key));
 

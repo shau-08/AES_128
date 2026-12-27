@@ -2,7 +2,22 @@ module Inv_Mix_Columns(
     input wire [127:0] data_in,
     output wire [127:0] data_out
 );
+/*
+    This module implements the Inverse Mix Columns transformation used in the AES decryption process.
+    It takes a 128-bit input data_in and produces a 128-bit output data_out by performing the
+    Inverse Mix Columns operation on the state matrix according to the AES specification.
 
+    The Inverse Mix Columns operation involves multiplying each column of the state matrix by a fixed
+    polynomial in GF(2^8). The multiplication is performed using the following matrix:
+
+        | 0E 0B 0D 09 |
+        | 09 0E 0B 0D |
+        | 0D 09 0E 0B |
+        | 0B 0D 09 0E |
+
+    Each byte in the column is multiplied by the corresponding coefficient in the matrix, and the results
+    are combined using XOR operations to produce the new column values.
+*/
 function [7:0] mul2;
 
     input [7:0] a;
