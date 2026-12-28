@@ -15,7 +15,7 @@ integer i;
 reg [N-1:0] temp_data_out;
 initial begin
 
-    $readmemh("../../../../FW/S_Box.hex", sbox_table);
+    $readmemh("C:/Users/shaur/Projects_Digital/AES_128/FW/S_Box.hex", sbox_table);
 
     end
 always @(*) begin
