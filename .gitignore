@@ -14,6 +14,7 @@
 *.sim/
 *.hw/
 *.ip_user_files/
+*.rpt/
 
 # Editor / operating-system files
 .DS_Store
